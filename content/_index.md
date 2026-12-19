@@ -21,7 +21,7 @@ sections:
     design:
       background:
         gradient_mesh:
-          enable: true
+          enable: false
       name:
         size: md
       avatar:
@@ -40,18 +40,4 @@ sections:
         Feel free to reach out by [e-mail](mailto:franck.chen0@dauphine.eu).
     design:
       columns: '1'
-  - block: collection
-    id: projects
-    content:
-      title: Research Projects
-      filters:
-        folders:
-          - projects
-    design:
-      view: article-grid
-      fill_image: false
-      columns: 3
-      show_date: false
-      show_read_time: false
-      show_read_more: false
 ---

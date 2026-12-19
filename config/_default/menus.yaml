@@ -6,7 +6,7 @@ main:
     url: /
     weight: 10
   - name: Projects
-    url: /#projects
+    url: projects/
     weight: 20
   - name: Experience
     url: experience/
