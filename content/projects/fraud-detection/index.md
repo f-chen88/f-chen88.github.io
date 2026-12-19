@@ -3,7 +3,7 @@ title: Fraud Detection for BNP Paribas
 date: 2024-12-01
 theme: Predictive Modeling
 context: B.S. · ChallengeData (ENS) · 2024
-team: with Clémence Jin, Cameron Sedjangue and Julien Bernardi
+team: with Clémence Jin, Cameron Mouangue and Julien Bernardi
 tech: [scikit-learn, Gradient boosting, Imbalanced learning]
 links:
   - {name: Code, url: "https://github.com/f-chen88/bnp-paribas-fraud-detection-challenge"}
