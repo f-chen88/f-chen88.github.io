@@ -33,7 +33,7 @@ sections:
       subtitle: ''
       text: |-
         I am interested in **large language models**, **reinforcement learning** and **generative models**.
-        Through my coursework and internships, I have worked on generative modeling (rejection sampling for GANs),
+        Through my coursework and internships, I have worked on generative modeling,
         adversarial robustness, and deep learning for medical and scientific imaging.
 
         I am currently **looking for a 6-month research internship starting in April 2027**, with the goal of pursuing a PhD.
