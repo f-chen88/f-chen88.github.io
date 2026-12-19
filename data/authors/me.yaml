@@ -2,115 +2,120 @@ schema: hugoblox/author/v1
 slug: me
 is_owner: true
 name:
-  display: Dr. Alex Johnson
-  given: Alex
-  family: Johnson
-  alternate: ''  # Example: 王伟
-  pronunciation: ''  # Example: Wáng Wěi
-  pronouns: he/him
-postnominals:
-  - PhD
-  - MIEEE
-status:
-  icon: "☕️"
-role: Senior AI Research Scientist
+  display: Franck Chen
+  given: Franck
+  family: Chen
+  alternate: ''
+  pronunciation: ''
+  pronouns: ''
+role: M.S. Student in Artificial Intelligence
 bio: |
-  Alex Johnson is a Senior AI Research Scientist at Meta AI. His research
-  has been published in top conferences like NeurIPS and ICML, with over
-  10,000 citations. Alex is passionate about pushing the boundaries of AI
-  while ensuring ethical development.
+  I am a second-year Master's student in Artificial Intelligence, Systems and Data (IASD)
+  at PSL University, supported by a PR[AI]RIE Excellence Scholarship. My interests lie in
+  large language models, reinforcement learning and generative models.
+
+  I am looking for a 6-month research internship starting in April 2027, with the goal
+  of pursuing a PhD.
 
 affiliations:
-  - name: Meta AI
-    url: https://ai.meta.com/
+  - name: PSL University
+    url: https://psl.eu/
+  - name: Université Paris Dauphine-PSL
+    url: https://dauphine.psl.eu/
 
 links:
   - icon: at-symbol
-    url: mailto:alex.johnson@example.com
+    url: mailto:franck.chen0@dauphine.eu
     label: E-mail Me
-  - icon: brands/x
-    url: https://x.com/example
   - icon: brands/github
-    url: https://github.com/example
+    url: https://github.com/f-chen88
   - icon: brands/linkedin
-    url: https://www.linkedin.com/in/example/
-  - icon: academicons/google-scholar
-    url: https://scholar.google.com/citations?user=example
-  - icon: academicons/orcid
-    url: https://orcid.org/0000-0002-1825-0097
+    url: https://www.linkedin.com/in/franck-chen0/
 
 interests:
   - Large Language Models
-  - Computer Vision
   - Reinforcement Learning
-  - AI Ethics
+  - Generative Models
 
 education:
-  - degree: PhD Computer Science
-    institution: Stanford University
-    start: 2015-09-01
-    end: 2019-06-30
+  - degree: M.S. Artificial Intelligence, Systems and Data (IASD), 2nd year
+    institution: PSL University (Dauphine-PSL, ENS-PSL, Mines Paris-PSL)
+    start: 2026-09-01
+    end: 2027-09-30
     summary: |
-      Thesis on scaling laws for neural language models. Published 5 papers in NeurIPS and ICML.
-    button:
-      text: Download dissertation
-      url: /resume.pdf
-      icon: hero/arrow-down-tray
-  - degree: MS Computer Science
-    institution: Carnegie Mellon University
-    start: 2013-09-01
-    end: 2015-05-31
-  - degree: BS Computer Science
-    institution: MIT
-    start: 2009-09-01
-    end: 2013-05-31
+      PR[AI]RIE Excellence Scholarship. Courses: Large Language Models, Reinforcement Learning,
+      Foundations of Machine Learning, Deep Learning for Image Analysis; upcoming: Robot Learning,
+      LLMs for Code and Proof, Monte-Carlo Search and Games, Point Clouds and 3D Modeling.
+  - degree: M.S. Computer Science, Decision and Data, 1st year
+    institution: Université Paris Dauphine-PSL
+    start: 2025-09-01
+    end: 2026-06-30
+    summary: |
+      Ranked 4/44. Courses: Machine Learning, Mathematics for Data Science, Combinatorial
+      Optimization, Graph Theory, Distributed Systems and Algorithms.
+  - degree: Double B.S. Artificial Intelligence and Organizational Sciences
+    institution: Université Paris Dauphine-PSL
+    start: 2022-09-01
+    end: 2025-06-30
+    summary: |
+      Courses: Machine Learning, Deep Learning, Statistics, Econometrics, Databases.
 
 experience:
-  - role: Senior AI Research Scientist
-    org: Meta AI
-    start: 2020-01-01
-    summary: |
-      Leading research on multimodal AI systems. Contributed to Llama 2 and other open-source models.
-    button:
-      text: View portfolio
-      url: /
-      icon: hero/arrow-down-tray
   - role: AI Research Intern
-    org: OpenAI
-    start: 2019-06-01
-    end: 2019-12-31
+    org: Centre for Preventive Doping Research, German Sport University Cologne
+    start: 2026-05-01
+    end: 2026-07-31
     summary: |
-      Worked on GPT-3 scaling. Co-authored paper on prompt engineering.
+      Supervised by Prof. Mario Thevis (Cologne, Germany).
+
+      - Developed AI-supported data review tools to assist the interpretation of initial testing procedures in anti-doping analysis.
+      - Built machine learning methods for automated peak detection and interpretation in chromatograms.
+      - Applied deep learning to electrophoresis gel images to detect recombinant EPO agents (rEPO, CERA, EPO-Fc, NESP).
+  - role: AI Research Intern
+    org: ISIR – Institute of Intelligent Systems and Robotics (Sorbonne Université, CNRS)
+    start: 2025-06-01
+    end: 2025-07-31
+    summary: |
+      Progressively fine-tuned Vision Transformers (ViT) for breast cancer detection in ultrasound images.
+  - role: Private Tutor
+    org: Complétude
+    start: 2025-09-01
+    end: 2026-04-30
+  - role: Online Tutor
+    org: GoStudent
+    start: 2023-07-01
+    end: 2023-12-31
 
 skills:
-  - name: Technical Skills
+  - name: Programming
     items:
       - label: Python
-        level: 5
-      - label: Machine Learning
-        level: 5
-      - label: Cloud Computing
-        level: 4
-  - name: Research & Communication
+      - label: SQL
+      - label: Java
+      - label: Git
+  - name: Machine Learning
     items:
-      - label: Academic Writing
-        level: 5
-      - label: Conference Presentations
-        level: 4
-      - label: Grant Proposals
-        level: 4
+      - label: PyTorch
+      - label: scikit-learn
+      - label: NumPy
+      - label: pandas
 
 languages:
-  - name: English
+  - name: French
     level: 5
     label: Native
-  - name: Spanish
+  - name: Chinese
+    level: 5
+    label: Native
+  - name: English
     level: 4
     label: Fluent
 
 awards:
-  - title: Best Paper Award
-    awarder: NeurIPS
-    date: "2022-12-01"
-    summary: Awarded for groundbreaking work on efficient training of large models.
+  - title: PR[AI]RIE Excellence Scholarship
+    awarder: PR[AI]RIE Institute, PSL University
+    date: "2026-09-01"
+    icon: hero/trophy
+  - title: 1st place – Fraud detection data challenge
+    awarder: BNP Paribas Personal Finance
     icon: hero/trophy
