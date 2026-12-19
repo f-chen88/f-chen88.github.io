@@ -14,3 +14,6 @@ main:
   - name: CV
     url: https://f-chen88.github.io/uploads/resume.pdf
     weight: 40
+  - name: Contact
+    url: /#contact
+    weight: 50

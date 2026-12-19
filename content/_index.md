@@ -40,4 +40,25 @@ sections:
         Feel free to reach out by [e-mail](mailto:franck.chen0@dauphine.eu).
     design:
       columns: '1'
+  - block: contact-info
+    id: contact
+    content:
+      title: Contact
+      subtitle: ''
+      visit_title: Campus
+      connect_title: Get in touch
+      address:
+        lines:
+          - Paris School of AI – Université PSL
+          - 16 bis rue de l'Estrapade
+          - 75005 Paris, France
+      email: franck.chen0@dauphine.eu
+      phone: "+33 7 80 54 07 03"
+      social:
+        - icon: brands/github
+          url: https://github.com/f-chen88
+        - icon: brands/linkedin
+          url: https://www.linkedin.com/in/franck-chen0/
+      map_url: https://www.google.com/maps/search/?api=1&query=16+bis+rue+de+l%27Estrapade+75005+Paris
+      show_form: false
 ---
