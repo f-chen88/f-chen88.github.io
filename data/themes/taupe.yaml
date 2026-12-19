@@ -1,0 +1,18 @@
+# Anthracite, crème et Taupe
+hugoblox:
+  meta: {format: "hugoblox-theme@1", name: "Taupe", vendor: "f-chen88", version: "1.0.0", license: "MIT"}
+  type: "dual"
+  light:
+    colors: {primary: "#7d7064", secondary: "#62574d", neutral: "#57534e"}
+    surfaces:
+      background: "#faf6f0"
+      foreground: "#2a2a2a"
+      header: {background: "#2a2a2a", foreground: "#faf6f0"}
+      footer: {background: "#2a2a2a", foreground: "#e7e2da"}
+  dark:
+    colors: {primary: "#c2b6a8", secondary: "#7d7064", neutral: "#a8a29e"}
+    surfaces:
+      background: "#1c1c1c"
+      foreground: "#ece7df"
+      header: {background: "#141414", foreground: "#ece7df"}
+      footer: {background: "#141414", foreground: "#cfc9c0"}

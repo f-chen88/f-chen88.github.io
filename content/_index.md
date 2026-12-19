@@ -40,4 +40,9 @@ sections:
         Feel free to reach out by [e-mail](mailto:franck.chen0@dauphine.eu).
     design:
       columns: '1'
+      background:
+        color:
+          light: '#2a2a2a'
+          dark: '#262626'
+        text_color_light: true
 ---
