@@ -4,17 +4,14 @@ date: 2024-05-19
 type: landing
 
 sections:
-  - block: collection
+  - block: project-themes
+    id: projects
     content:
-      title: Research Projects
-      filters:
-        folders:
-          - projects
-    design:
-      view: article-grid
-      fill_image: false
-      columns: 3
-      show_date: false
-      show_read_time: false
-      show_read_more: false
+      title: Projects
+      text: Selected projects, grouped by theme. Each one links to its code and, when available, its report and slides.
+      themes:
+        - name: Generative Models
+        - name: Bayesian & Probabilistic Machine Learning
+        - name: Predictive Modeling
+        - name: Software Engineering
 ---
