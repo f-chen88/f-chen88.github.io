@@ -42,7 +42,7 @@ sections:
       columns: '1'
       background:
         color:
-          light: '#2a2a2a'
-          dark: '#262626'
+          light: '#111111'
+          dark: '#1a1a1a'
         text_color_light: true
 ---

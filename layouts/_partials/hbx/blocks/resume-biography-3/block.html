@@ -342,16 +342,18 @@
             .nt-caret{display:inline-block;margin-left:1px;animation:nt-blink 1s steps(1) infinite}
             @keyframes nt-blink{50%{opacity:0}}
             .nt-fill{transition:width .6s ease}
+            .nt-gold{color:#c9a227}.nt-goldbg{background:#c9a227}
+            .yy-bullets li::marker{color:#c9a227}
             @media (prefers-reduced-motion:reduce){.nt-caret{animation:none}.nt-fill{transition:none}}
           </style>
           <p class="text-xs text-gray-500 dark:text-gray-400 mb-1.5">p(next thought | Franck)</p>
           <p class="text-sm text-gray-900 dark:text-gray-100 min-h-[1.5rem] whitespace-nowrap">
             <span class="text-primary-600 dark:text-primary-400">›</span>
-            <span id="nt-word">world models</span><span class="nt-caret text-primary-600 dark:text-primary-400">▍</span>
+            <span id="nt-word">world models</span><span class="nt-caret nt-gold">▍</span>
           </p>
           <div class="flex items-center gap-2 mt-1">
             <div class="flex-1 h-px bg-gray-300 dark:bg-gray-700 relative">
-              <div id="nt-fill" class="nt-fill absolute left-0 -top-px h-[3px] rounded-full bg-primary-600 dark:bg-primary-400" style="width:14%"></div>
+              <div id="nt-fill" class="nt-fill nt-goldbg absolute left-0 -top-px h-[3px] rounded-full" style="width:14%"></div>
             </div>
             <span id="nt-p" class="text-[11px] text-gray-500 dark:text-gray-400 tabular-nums">0.14</span>
           </div>
@@ -459,7 +461,7 @@
           {{ if gt (len $interests) 0 }}
           <div class="md:col-span-2">
             <h3 class="text-2xl font-bold text-gray-900 dark:text-white tracking-tight mb-4">{{ i18n "interests" | default "Interests" }}</h3>
-            <ul class="list-disc pl-5 space-y-1.5 text-base text-gray-700 dark:text-gray-300 marker:text-primary-600 dark:marker:text-primary-400">
+            <ul class="yy-bullets list-disc pl-5 space-y-1.5 text-base text-gray-700 dark:text-gray-300">
               {{ range $interests }}<li>{{ . | markdownify | emojify }}</li>{{ end }}
             </ul>
           </div>

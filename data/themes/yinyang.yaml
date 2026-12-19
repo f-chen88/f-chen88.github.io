@@ -1,0 +1,19 @@
+# HugoBlox Theme Pack — Yin-yang
+# Black and white, with subtle temple red and gold on small details.
+hugoblox:
+  meta: {format: "hugoblox-theme@1", name: "Yin-yang", vendor: "f-chen88", version: "1.0.0", license: "MIT"}
+  type: "dual"
+  light:
+    colors: {primary: "#a8231c", secondary: "#7d1a14", neutral: "#525252"}
+    surfaces:
+      background: "#ffffff"
+      foreground: "#111111"
+      header: {background: "#111111", foreground: "#ffffff"}
+      footer: {background: "#111111", foreground: "#e5e5e5"}
+  dark:
+    colors: {primary: "#e0574e", secondary: "#a8231c", neutral: "#a3a3a3"}
+    surfaces:
+      background: "#0b0b0b"
+      foreground: "#f2f2f2"
+      header: {background: "#000000", foreground: "#ffffff"}
+      footer: {background: "#000000", foreground: "#d4d4d4"}
