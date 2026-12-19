@@ -81,6 +81,8 @@ experience:
     start: 2025-06-01
     end: 2025-07-31
     summary: |
+      Supervised by Ignacio Avellino.
+
       Progressively fine-tuned Vision Transformers (ViT) for breast cancer detection in ultrasound images.
 
 skills:
