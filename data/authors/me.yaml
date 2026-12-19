@@ -40,6 +40,7 @@ interests:
 education:
   - degree: M.S. in Artificial Intelligence, Systems and Data (IASD)
     institution: Université PSL (Dauphine-PSL, ENS-PSL, Mines Paris-PSL)
+    logo: media/logos/psl.png
     start: 2026-09-01
     end: 2027-09-30
     summary: |
@@ -48,6 +49,7 @@ education:
       LLMs for Code and Proof, Monte-Carlo Search and Games, Point Clouds and 3D Modeling.
   - degree: M.S. 1st year in Computer Science, Decision and Data
     institution: Université Paris Dauphine-PSL
+    logo: media/logos/dauphine.png
     start: 2025-09-01
     end: 2026-06-30
     summary: |
@@ -55,6 +57,7 @@ education:
       Optimization, Graph Theory, Distributed Systems and Algorithms.
   - degree: Double B.S. in Artificial Intelligence and Organizational Sciences
     institution: Université Paris Dauphine-PSL
+    logo: media/logos/dauphine.png
     start: 2022-09-01
     end: 2025-06-30
     summary: |
@@ -63,6 +66,7 @@ education:
 experience:
   - role: AI Research Intern
     org: Centre for Preventive Doping Research, German Sport University Cologne
+    logo: media/logos/dshs.png
     start: 2026-05-01
     end: 2026-07-31
     summary: |
@@ -73,18 +77,11 @@ experience:
       - Applied deep learning to electrophoresis gel images to detect recombinant EPO agents (rEPO, CERA, EPO-Fc, NESP).
   - role: AI Research Intern
     org: ISIR – Institute of Intelligent Systems and Robotics (Sorbonne Université, CNRS)
+    logo: media/logos/isir.png
     start: 2025-06-01
     end: 2025-07-31
     summary: |
       Progressively fine-tuned Vision Transformers (ViT) for breast cancer detection in ultrasound images.
-  - role: Private Tutor
-    org: Complétude
-    start: 2025-09-01
-    end: 2026-04-30
-  - role: Online Tutor
-    org: GoStudent
-    start: 2023-07-01
-    end: 2023-12-31
 
 skills:
   - name: Programming
@@ -115,7 +112,4 @@ awards:
   - title: PR[AI]RIE Excellence Scholarship
     awarder: PR[AI]RIE Institute, PSL University
     date: "2026-09-01"
-    icon: hero/trophy
-  - title: 1st place – Fraud detection data challenge
-    awarder: BNP Paribas Personal Finance
     icon: hero/trophy
