@@ -1,3 +1,14 @@
 /* Smooth scrolling when clicking menu links to sections on the same page */
 html { scroll-behavior: smooth; scroll-padding-top: 80px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Desktop menu: a thin divider separates the same-page sections (Bio, Experience, Contact)
+   from the links that open elsewhere (Projects page, CV PDF) */
+@media (min-width: 1024px) {
+  #nav-menu li:has(> a[href="/projects/"]) {
+    margin-left: 0.75rem;
+    padding-left: 1.25rem;
+    border-left: 1px solid rgb(0 0 0 / 0.15);
+  }
+  .dark #nav-menu li:has(> a[href="/projects/"]) { border-left-color: rgb(255 255 255 / 0.2); }
+}

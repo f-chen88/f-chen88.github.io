@@ -1,19 +1,21 @@
 # Navigation Links
 #   The weight parameter defines the order that the links will appear in.
+#   Bio, Experience and Contact scroll within the homepage;
+#   Projects (own page) and CV (PDF) come after a small divider (see assets/css/custom.css).
 
 main:
   - name: Bio
     url: /
     weight: 10
-  - name: Projects
-    url: projects/
-    weight: 20
   - name: Experience
     url: /#experience
-    weight: 30
-  - name: CV
-    url: https://f-chen88.github.io/uploads/resume.pdf
-    weight: 40
+    weight: 20
   - name: Contact
     url: /#contact
+    weight: 30
+  - name: Projects
+    url: projects/
+    weight: 40
+  - name: CV
+    url: https://f-chen88.github.io/uploads/resume.pdf
     weight: 50
