@@ -15,7 +15,7 @@ sections:
         text: Download CV
         url: uploads/resume.pdf
       headings:
-        about: ''
+        about: 'Biography'
         education: ''
         interests: ''
     design:
@@ -40,9 +40,4 @@ sections:
         Feel free to reach out by [e-mail](mailto:franck.chen0@dauphine.eu).
     design:
       columns: '1'
-      background:
-        color:
-          light: '#111111'
-          dark: '#1a1a1a'
-        text_color_light: true
 ---

@@ -1,0 +1,18 @@
+# HugoBlox Theme Pack — classic Wowchemy look (white, dark grey text, blue accents)
+hugoblox:
+  meta: {format: "hugoblox-theme@1", name: "Classic", vendor: "f-chen88", version: "1.0.0", license: "MIT"}
+  type: "dual"
+  light:
+    colors: {primary: "#1565c0", secondary: "#1565c0", neutral: "#6b7280"}
+    surfaces:
+      background: "#ffffff"
+      foreground: "#2b2b2b"
+      header: {background: "#ffffff", foreground: "#2b2b2b"}
+      footer: {background: "#ffffff", foreground: "#4b5563"}
+  dark:
+    colors: {primary: "#64a8f0", secondary: "#64a8f0", neutral: "#9ca3af"}
+    surfaces:
+      background: "#181818"
+      foreground: "#e5e5e5"
+      header: {background: "#1e1e1e", foreground: "#e5e5e5"}
+      footer: {background: "#181818", foreground: "#a3a3a3"}
