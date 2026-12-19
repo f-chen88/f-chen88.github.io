@@ -70,11 +70,9 @@ experience:
     start: 2026-05-01
     end: 2026-07-31
     summary: |
-      Supervised by Prof. Mario Thevis (Cologne, Germany).
+      Supervised by Prof. Mario Thevis.
 
-      - Developed AI-supported data review tools to assist the interpretation of initial testing procedures in anti-doping analysis.
-      - Built machine learning methods for automated peak detection and interpretation in chromatograms.
-      - Applied deep learning to electrophoresis gel images to detect recombinant EPO agents (rEPO, CERA, EPO-Fc, NESP).
+      Machine learning for anti-doping analysis: automated peak detection in chromatograms and deep learning on electrophoresis gel images to detect recombinant EPO.
   - role: AI Research Intern
     org: ISIR – Institute of Intelligent Systems and Robotics (Sorbonne Université, CNRS)
     logo: media/logos/isir.png
@@ -114,4 +112,4 @@ awards:
   - title: PR[AI]RIE Excellence Scholarship
     awarder: PR[AI]RIE Institute, PSL University
     date: "2026-09-01"
-    icon: hero/trophy
+    logo: media/logos/psai.png
