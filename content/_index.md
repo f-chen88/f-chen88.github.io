@@ -40,6 +40,27 @@ sections:
         Feel free to reach out by [e-mail](mailto:franck.chen0@dauphine.eu).
     design:
       columns: '1'
+      background:
+        color:
+          light: '#f4f5f7'
+          dark: '#1f1f1f'
+  - block: resume-experience
+    id: experience
+    content:
+      username: me
+    design:
+      date_format: 'January 2006'
+      is_education_first: false
+  - block: resume-awards
+    id: awards
+    content:
+      title: Awards
+      username: me
+    design:
+      background:
+        color:
+          light: '#f4f5f7'
+          dark: '#1f1f1f'
   - block: contact-info
     id: contact
     content:

@@ -9,7 +9,7 @@ main:
     url: projects/
     weight: 20
   - name: Experience
-    url: experience/
+    url: /#experience
     weight: 30
   - name: CV
     url: https://f-chen88.github.io/uploads/resume.pdf
