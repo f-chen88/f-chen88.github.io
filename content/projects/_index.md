@@ -11,6 +11,7 @@ sections:
       text: Selected projects, grouped by theme. Each one links to its code and, when available, its report and slides.
       themes:
         - name: Generative Models
+        - name: Adversarial Robustness
         - name: Bayesian & Probabilistic Machine Learning
         - name: Optimization
         - name: Search & Planning
