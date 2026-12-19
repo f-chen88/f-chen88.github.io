@@ -1,0 +1,44 @@
+# HugoBlox Theme Pack — Wukong
+# Colours inspired by Sun Wukong, the Monkey King of "Journey to the West":
+# golden armour and the golden-banded staff, crimson cape, imperial lacquer red
+# and the warm parchment of classical Chinese paintings.
+
+hugoblox:
+  meta:
+    format: "hugoblox-theme@1"
+    name: "Wukong"
+    vendor: "f-chen88"
+    version: "1.0.0"
+    license: "MIT"
+
+  type: "dual"
+
+  light:
+    colors:
+      primary: "#b91c1c"   # Crimson cape / lacquer red
+      secondary: "#c9930a" # Golden armour
+      neutral: "#78350f"   # Warm brown ink
+    surfaces:
+      background: "#fffaf0" # Parchment
+      foreground: "#2a1408" # Dark ink
+      header:
+        background: "#7f1d1d" # Deep imperial red band
+        foreground: "#fde68a" # Gold lettering
+      footer:
+        background: "#7f1d1d"
+        foreground: "#fde68a"
+
+  dark:
+    colors:
+      primary: "#f5b642"   # Molten gold
+      secondary: "#ef4444" # Bright vermilion
+      neutral: "#a8836a"
+    surfaces:
+      background: "#1c0d07" # Dark lacquer
+      foreground: "#fdf3d7" # Warm ivory
+      header:
+        background: "#3b0d0a" # Oxblood
+        foreground: "#f5b642"
+      footer:
+        background: "#2a0b07"
+        foreground: "#f5d48a"
