@@ -12,6 +12,8 @@ sections:
       themes:
         - name: Generative Models
         - name: Bayesian & Probabilistic Machine Learning
+        - name: Optimization
+        - name: Search & Planning
         - name: Predictive Modeling
         - name: Software Engineering
 ---
