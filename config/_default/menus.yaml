@@ -1,7 +1,7 @@
 # Navigation Links
 #   The weight parameter defines the order that the links will appear in.
 #   Bio, Experience and Contact scroll within the homepage;
-#   Projects (own page) and CV (PDF) come after a small divider (see assets/css/custom.css).
+#   Projects, minigrad (own pages) and CV (PDF) come after a small divider (see assets/css/custom.css).
 
 main:
   - name: Bio
@@ -19,6 +19,9 @@ main:
   - name: Projects
     url: projects/
     weight: 40
+  - name: minigrad
+    url: minigrad/
+    weight: 45
   - name: CV
     url: https://f-chen88.github.io/uploads/resume.pdf
     weight: 50

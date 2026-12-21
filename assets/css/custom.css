@@ -12,3 +12,6 @@ html { scroll-behavior: smooth; scroll-padding-top: 80px; }
   }
   .dark #nav-menu li:has(> a[href="/projects/"]) { border-left-color: rgb(255 255 255 / 0.2); }
 }
+
+/* Inline code: hide the literal backticks that the typography plugin adds around it */
+.prose :where(code)::before, .prose :where(code)::after { content: none !important; }
