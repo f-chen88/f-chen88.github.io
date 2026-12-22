@@ -2,7 +2,9 @@
 {{/* Library section: one entry per source file, in the order they were written (weight) */}}
 <div class="max-w-3xl mx-auto px-4 py-12" lang="fr">
   <h1 class="text-4xl font-light text-gray-900 dark:text-white mb-6">{{ .Title }}</h1>
-  <div class="prose dark:prose-invert max-w-none mb-12">{{ .Content }}</div>
+  <div class="prose dark:prose-invert max-w-none mb-10">{{ .Content }}</div>
+
+  {{ partial "minigrad/graph.html" . }}
 
   <h2 class="text-2xl font-light text-gray-900 dark:text-white pb-2 mb-6 border-b border-gray-200 dark:border-gray-700">Les fichiers</h2>
   <div class="flex flex-col gap-10">
