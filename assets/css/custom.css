@@ -34,7 +34,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 80px; }
 .pj-art [class^="s-"] { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .pj-art .s-ink { stroke: var(--pj-ink); } .pj-art .s-a { stroke: var(--pj-a); } .pj-art .s-b { stroke: var(--pj-b); }
 .pj-art .s-mute { stroke: var(--pj-mute); } .pj-art .s-soft { stroke: var(--pj-soft); } .pj-art .s-bg { stroke: var(--pj-bg); }
-.pj-art text { font-size: 15px; font-weight: 600; } .pj-art .t-a { fill: var(--pj-a); } .pj-art .t-b { fill: var(--pj-b); }
+.pj-art text { font-size: 15px; font-weight: 600; } .pj-art .t-a { fill: var(--pj-a); } .pj-art .t-b { fill: var(--pj-b); } .pj-art .t-ink { fill: var(--pj-ink); }
 
 .pj-wrap { max-width: 72rem; margin: 0 auto; padding: 0 1rem; }
 .pj-filter { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2rem; }
