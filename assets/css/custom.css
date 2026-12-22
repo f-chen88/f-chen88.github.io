@@ -66,3 +66,24 @@ html { scroll-behavior: smooth; scroll-padding-top: 80px; }
 .pj-nav { display: flex; justify-content: space-between; gap: 2rem; margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--pj-line); font-size: 0.9rem; color: var(--pj-a); }
 .pj-nav a { max-width: 45%; }
 .pj-nav a:last-child { text-align: right; }
+
+/* minigrad: computation graph, grey at rest, that comes back when a node is touched (colours shared with the projects) */
+.mg { display: block; width: 100%; max-width: 41rem; height: auto; margin: 0 auto 2.5rem; }
+.mg-line, .mg-ink { fill: none; stroke-width: 1.5; }
+.mg-line { stroke: var(--pj-soft); }
+.mg-ink { stroke: var(--pj-a); stroke-dasharray: 1; transition: stroke-dashoffset 0.9s ease-in-out var(--delay, 0s); }
+.mg-hit { fill: transparent; }
+.mg-dot { fill: none; stroke: var(--pj-a); stroke-width: 1.5; }
+.mg text { text-anchor: middle; font: 13px "Roboto Mono", monospace; fill: var(--pj-ink); }
+.mg .mg-name { font-size: 15px; }
+.mg .mg-grad { fill: var(--pj-a); }
+.mg-dot, .mg-name, .mg-memory { transition: stroke 0.9s ease var(--delay, 0s), fill 0.9s ease var(--delay, 0s), opacity 1.2s ease var(--delay, 0s); }
+.mg .mg-node:focus, .mg .mg-node:focus-visible { outline: none; -webkit-tap-highlight-color: transparent; }
+.mg-node:focus-visible .mg-dot { stroke-width: 3; }
+.mg.is-resting * { transition: none; } /* only the return is animated */
+.mg.is-resting .mg-ink { stroke-dashoffset: var(--hidden, 1); opacity: 0; }
+.mg.is-resting .mg-dot { stroke: var(--pj-mute); }
+.mg.is-resting .mg-name { fill: var(--pj-mute); }
+.mg.is-resting .mg-memory { opacity: 0; }
+@media (max-width: 40rem) { .mg text, .mg .mg-name { font-size: 19px; } .mg .mg-grad { transform: translateY(4px); } }
+@media (prefers-reduced-motion: reduce) { .mg-ink, .mg-dot, .mg-name, .mg-memory { transition: none; } }

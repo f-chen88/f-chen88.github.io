@@ -1,0 +1,76 @@
+{{/* Computation graph of L = (a + b) + (a * b). It rests in grey, with only the names;
+     touching a node brings the rest back, spreading along the edges from that node.
+     Without JavaScript everything is visible. */}}
+<svg class="mg" viewBox="-25 0 700 275" role="group" aria-label="Graphe de calcul de L = c + d, avec c = a + b et d = a * b">
+    <path class="mg-line" d="M90.0 60.0 L310.0 60.0"/><path class="mg-ink" d="M90.0 60.0 L310.0 60.0" pathLength="1" data-from="a" data-to="c"/>
+    <path class="mg-line" d="M87.6 190.5 L312.4 69.5"/><path class="mg-ink" d="M87.6 190.5 L312.4 69.5" pathLength="1" data-from="b" data-to="c"/>
+    <path class="mg-line" d="M87.6 69.5 L312.4 190.5"/><path class="mg-ink" d="M87.6 69.5 L312.4 190.5" pathLength="1" data-from="a" data-to="d"/>
+    <path class="mg-line" d="M90.0 200.0 L310.0 200.0"/><path class="mg-ink" d="M90.0 200.0 L310.0 200.0" pathLength="1" data-from="b" data-to="d"/>
+    <path class="mg-line" d="M349.3 65.2 L570.7 124.8"/><path class="mg-ink" d="M349.3 65.2 L570.7 124.8" pathLength="1" data-from="c" data-to="L"/>
+    <path class="mg-line" d="M349.3 194.8 L570.7 135.2"/><path class="mg-ink" d="M349.3 194.8 L570.7 135.2" pathLength="1" data-from="d" data-to="L"/>
+    <a class="mg-node" data-node="a" href="{{ .RelPermalink }}tensor/#chaine" aria-label="a = 2, grad = 1 + 3 = 4">
+      <circle class="mg-hit" cx="70" cy="60" r="34"/><circle class="mg-dot" cx="70" cy="60" r="20"/>
+      <text class="mg-name" x="70" y="65">a</text>
+      <g class="mg-memory"><text x="70" y="102">a = 2</text><text class="mg-grad" x="70" y="119">grad = 1 + 3 = 4</text></g>
+    </a>
+    <a class="mg-node" data-node="b" href="{{ .RelPermalink }}tensor/#stockage" aria-label="b = 3, grad = 1 + 2 = 3">
+      <circle class="mg-hit" cx="70" cy="200" r="34"/><circle class="mg-dot" cx="70" cy="200" r="20"/>
+      <text class="mg-name" x="70" y="205">b</text>
+      <g class="mg-memory"><text x="70" y="242">b = 3</text><text class="mg-grad" x="70" y="259">grad = 1 + 2 = 3</text></g>
+    </a>
+    <a class="mg-node" data-node="c" href="{{ .RelPermalink }}tensor/#addition" aria-label="c = a + b, grad = 1">
+      <circle class="mg-hit" cx="330" cy="60" r="34"/><circle class="mg-dot" cx="330" cy="60" r="20"/>
+      <text class="mg-name" x="330" y="65">c</text>
+      <g class="mg-memory"><text x="330" y="102">c = a + b</text><text class="mg-grad" x="330" y="119">grad = 1</text></g>
+    </a>
+    <a class="mg-node" data-node="d" href="{{ .RelPermalink }}tensor/#multiplication" aria-label="d = a * b, grad = 1">
+      <circle class="mg-hit" cx="330" cy="200" r="34"/><circle class="mg-dot" cx="330" cy="200" r="20"/>
+      <text class="mg-name" x="330" y="205">d</text>
+      <g class="mg-memory"><text x="330" y="242">d = a * b</text><text class="mg-grad" x="330" y="259">grad = 1</text></g>
+    </a>
+    <a class="mg-node" data-node="L" href="{{ .RelPermalink }}tensor/#backward" aria-label="L = c + d, grad = 1">
+      <circle class="mg-hit" cx="590" cy="130" r="34"/><circle class="mg-dot" cx="590" cy="130" r="20"/>
+      <text class="mg-name" x="590" y="135">L</text>
+      <g class="mg-memory"><text x="590" y="172">L = c + d</text><text class="mg-grad" x="590" y="189">grad = 1</text></g>
+    </a>
+</svg>
+<script>
+  (() => {
+    const graph = document.querySelector('.mg');
+    const edges = [...graph.querySelectorAll('.mg-ink')];
+    const nodes = Object.fromEntries([...graph.querySelectorAll('.mg-node')].map((n) => [n.dataset.node, n]));
+    const HOP = 0.9; // seconds for the memory to travel along one edge
+
+    const recall = (first) => {
+      if (!graph.classList.contains('is-resting')) return;
+      const seen = { [first]: 0 };
+      const queue = [first];
+      while (queue.length) {
+        const here = queue.shift();
+        for (const e of edges) {
+          const { from, to } = e.dataset;
+          if (from !== here && to !== here) continue;
+          const there = from === here ? to : from;
+          if (!(there in seen)) { seen[there] = seen[here] + 1; queue.push(there); }
+          if (e.dataset.done) continue;
+          e.dataset.done = '1';
+          e.style.setProperty('--delay', `${seen[here] * HOP}s`);
+          e.style.setProperty('--hidden', from === here ? 1 : -1); // draw away from the touched node
+        }
+      }
+      for (const [name, hop] of Object.entries(seen)) nodes[name].style.setProperty('--delay', `${hop * HOP}s`);
+      graph.getBoundingClientRect(); // apply the starting positions before the transition
+      graph.classList.remove('is-resting');
+    };
+
+    graph.classList.add('is-resting');
+    for (const [name, node] of Object.entries(nodes)) {
+      node.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') recall(name); });
+      node.addEventListener('focus', () => { if (node.matches(':focus-visible')) recall(name); });
+      node.addEventListener('click', (e) => {
+        // The first tap only brings the memory back; the next one opens the matching step
+        if (graph.classList.contains('is-resting')) { e.preventDefault(); recall(name); }
+      });
+    }
+  })();
+</script>

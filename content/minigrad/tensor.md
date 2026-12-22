@@ -13,7 +13,7 @@ share: false
 
 Tout commence par ce fichier. Je veux une classe `Tensor` qui contient des nombres, qui retient les calculs qu'on fait avec, et qui sait ensuite calculer les gradients toute seule quand j'écris `L.backward()`.
 
-## 1. Stocker les données et le gradient
+## 1. Stocker les données et le gradient {#stockage}
 
 Je commence par le constructeur. Ma première question : qu'est-ce que je mets en paramètre ? `data`, `grad`, `backward` ? En fait, seulement `data`. C'est la seule chose que l'utilisateur donne. Le gradient, c'est l'objet qui le crée lui-même, avec des zéros de la même forme.
 
@@ -28,7 +28,7 @@ Au début, j'avais juste écrit `self.data = data`. Mais avec `Tensor(3)` ou `Te
 
 J'avais aussi choisi `float32`. Je suis passé à `float64`, parce que mes tests comparent mes gradients à un gradient numérique, en décalant les valeurs de 0,000001. En `float32`, ce décalage se perd dans les arrondis.
 
-## 2. L'addition, et se souvenir de ses parents
+## 2. L'addition, et se souvenir de ses parents {#addition}
 
 Je voulais écrire `backward` tout de suite. Mais `backward` parcourt le graphe de calcul, et ce sont les opérations qui le construisent. Donc l'addition d'abord.
 
@@ -66,7 +66,7 @@ Je me suis demandé dans quel sens ça allait. J'ai compris en pensant à un ré
 
 `t.grad` veut donc toujours dire dL/dt : si je bouge `t` un petit peu, de combien bouge la loss ?
 
-### La règle de la chaîne
+### La règle de la chaîne {#chaine}
 
 Chaque parent reçoit la dérivée locale multipliée par `res.grad`, le gradient qui arrive de l'enfant. Pour l'addition, la dérivée locale vaut 1 :
 
@@ -118,7 +118,7 @@ Mon tri donne `[L, c, a, b, d, a, b]`. `a` et `b` apparaissent deux fois, et le 
 
 Ma solution : je laisse l'algorithme finir, puis je retire les premières occurrences pour ne garder que la **dernière**. Pour ça, je parcours la liste à l'envers, je garde chaque tenseur la première fois que je le vois, et je remets la liste à l'endroit. J'obtiens `[L, c, d, a, b]`.
 
-## 6. `backward()`
+## 6. `backward()` {#backward}
 
 Il ne manque que le point de départ. La dérivée de L par rapport à elle-même vaut 1, donc `self.grad` commence à 1. Ensuite, j'appelle chaque recette dans l'ordre.
 
@@ -142,7 +142,7 @@ def backward(self):
 
 Au moment de lancer les tests, j'ai eu `cannot assign to function call`. La ligne fautive était celle où je range la recette : il faut écrire `res._backward = recette`, sans parenthèses, parce que je stocke la fonction au lieu de l'appeler. Une fois corrigé, les tests de l'addition passent.
 
-## 7. La multiplication
+## 7. La multiplication {#multiplication}
 
 Tout le travail est déjà fait. Je reprends la structure de l'addition et seule la recette change, avec les dérivées trouvées à l'étape 3 :
 
