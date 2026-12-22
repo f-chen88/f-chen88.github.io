@@ -1,11 +1,11 @@
-{{/* Projects grouped by theme (custom block) */}}
+{{/* Projects as a grid of illustrated cards, with a theme filter (custom block) */}}
 {{ $block := .wcBlock }}
 {{ $content := $block.content }}
 {{ if not (reflect.IsMap $content) }}{{ $content = dict }}{{ end }}
 
-{{ $projects := slice }}{{ with site.GetPage "/projects" }}{{ $projects = .RegularPages }}{{ end }}
+{{ $projects := slice }}{{ with site.GetPage "/projects" }}{{ $projects = .RegularPages.ByDate.Reverse }}{{ end }}
 
-<div class="max-w-3xl mx-auto px-4">
+<div class="pj-wrap">
   {{ with index $content "title" }}
     <h1 class="text-4xl font-light text-gray-900 dark:text-white mb-3">{{ . }}</h1>
   {{ end }}
@@ -13,49 +13,40 @@
     <p class="text-gray-500 dark:text-gray-400 mb-6">{{ . | markdownify }}</p>
   {{ end }}
 
-  {{ $themes := index $content "themes" | default slice }}
-
-  {{/* Table of contents */}}
-  <nav class="flex flex-wrap gap-x-5 gap-y-2 mb-12 text-sm">
-    {{ range $themes }}
+  {{/* Theme filter: shown by the script below, so it never appears without JavaScript */}}
+  <div class="pj-filter" role="group" aria-label="Filter by theme" hidden>
+    <button type="button" data-theme="" aria-pressed="true">All <span>{{ len $projects }}</span></button>
+    {{ range index $content "themes" | default slice }}
       {{ $name := index . "name" }}
       {{ $n := len (where $projects "Params.theme" $name) }}
-      {{ if gt $n 0 }}
-        <a href="#{{ anchorize $name }}" class="text-primary-700 dark:text-primary-300 hover:underline">{{ $name }} <span class="text-gray-400">({{ $n }})</span></a>
-      {{ end }}
+      {{ if gt $n 0 }}<button type="button" data-theme="{{ $name }}" aria-pressed="false">{{ $name }} <span>{{ $n }}</span></button>{{ end }}
     {{ end }}
-  </nav>
+  </div>
 
-  {{ range $themes }}
-    {{ $name := index . "name" }}
-    {{ $items := sort (where $projects "Params.theme" $name) "Date" "desc" }}
-    {{ if gt (len $items) 0 }}
-      <section id="{{ anchorize $name }}" class="mb-14 scroll-mt-24">
-        <h2 class="text-2xl font-light text-gray-900 dark:text-white pb-2 mb-6 border-b border-gray-200 dark:border-gray-700">{{ $name }}</h2>
-        <div class="flex flex-col gap-10">
-          {{ range $items }}
-            {{ $code := "" }}
-            {{ range .Params.links }}{{ if and (not $code) (eq .name "Code") }}{{ $code = .url }}{{ end }}{{ end }}
-            <article>
-              <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-1">
-                {{ if $code }}<a href="{{ $code }}" target="_blank" rel="noopener" class="hover:text-primary-700 dark:hover:text-primary-300">{{ .Title }}</a>{{ else }}{{ .Title }}{{ end }}
-              </h3>
-              <div class="text-sm text-gray-500 dark:text-gray-400 mb-3">
-                {{ .Params.context }}{{ with .Params.team }} · {{ . }}{{ end }}
-              </div>
-              <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-3">{{ .Summary | plainify }}</p>
-              <div class="flex flex-wrap items-center gap-2 text-sm">
-                {{ range .Params.links }}
-                  <a href="{{ .url }}" target="_blank" rel="noopener" class="px-3 py-1 rounded border border-primary-600 text-primary-700 dark:border-primary-400 dark:text-primary-300 hover:bg-primary-600 hover:text-white dark:hover:bg-primary-400 dark:hover:text-gray-900 transition-colors">{{ .name }}</a>
-                {{ end }}
-                {{ with .Params.tech }}
-                  <span class="ml-1 text-gray-500 dark:text-gray-400">{{ delimit . " · " }}</span>
-                {{ end }}
-              </div>
-            </article>
-          {{ end }}
+  <div class="pj-grid">
+    {{ range $projects }}
+      <a class="pj-card" href="{{ .RelPermalink }}" data-theme="{{ .Params.theme }}">
+        <div class="pj-art">{{ with .Resources.Get "figure.svg" }}{{ .Content | safeHTML }}{{ end }}</div>
+        <div class="pj-body">
+          <div class="pj-meta">{{ .Params.theme }} · {{ .Date.Format "2006" }}</div>
+          <h2>{{ .Title }}</h2>
+          <p>{{ .Params.tagline }}</p>
         </div>
-      </section>
+      </a>
     {{ end }}
-  {{ end }}
+  </div>
 </div>
+
+<script>
+  (() => {
+    const bar = document.querySelector('.pj-filter');
+    const cards = document.querySelectorAll('.pj-card');
+    bar.hidden = false;
+    bar.addEventListener('click', (e) => {
+      const button = e.target.closest('button');
+      if (!button) return;
+      bar.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b === button));
+      cards.forEach((c) => { c.hidden = button.dataset.theme !== '' && c.dataset.theme !== button.dataset.theme; });
+    });
+  })();
+</script>

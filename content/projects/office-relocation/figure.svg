@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250" role="img" aria-label="A floor plan of twelve offices with a closed wing and people moving out of it">
+<rect x="278.0" y="40.0" width="78.0" height="170.0" class="f-soft" />
+<path d="M278 60 L298 40" class="s-mute" opacity="0.6"/>
+<path d="M278 80 L318 40" class="s-mute" opacity="0.6"/>
+<path d="M278 100 L338 40" class="s-mute" opacity="0.6"/>
+<path d="M278 120 L356 42" class="s-mute" opacity="0.6"/>
+<path d="M278 140 L356 62" class="s-mute" opacity="0.6"/>
+<path d="M278 160 L356 82" class="s-mute" opacity="0.6"/>
+<path d="M278 180 L356 102" class="s-mute" opacity="0.6"/>
+<path d="M278 200 L356 122" class="s-mute" opacity="0.6"/>
+<path d="M288 210 L356 142" class="s-mute" opacity="0.6"/>
+<path d="M308 210 L356 162" class="s-mute" opacity="0.6"/>
+<path d="M328 210 L356 182" class="s-mute" opacity="0.6"/>
+<path d="M348 210 L356 202" class="s-mute" opacity="0.6"/>
+<circle cx="74.5" cy="68.0" r="6" class="f-a" />
+<circle cx="91.5" cy="68.0" r="6" class="f-a" />
+<circle cx="152.5" cy="68.0" r="6" class="f-a" />
+<circle cx="169.5" cy="68.0" r="6" class="f-a" />
+<circle cx="239.0" cy="68.0" r="6" class="f-a" />
+<circle cx="74.5" cy="124.7" r="6" class="f-a" />
+<circle cx="91.5" cy="124.7" r="6" class="f-a" />
+<circle cx="152.5" cy="124.7" r="6" class="f-a" />
+<circle cx="169.5" cy="124.7" r="6" class="f-a" />
+<circle cx="239.0" cy="124.7" r="6" class="f-a" />
+<circle cx="66.0" cy="181.3" r="6" class="f-a" />
+<circle cx="83.0" cy="181.3" r="6" class="f-a" />
+<circle cx="100.0" cy="181.3" r="6" class="f-a" />
+<circle cx="152.5" cy="181.3" r="6" class="f-a" />
+<circle cx="169.5" cy="181.3" r="6" class="f-a" />
+<circle cx="239.0" cy="181.3" r="6" class="f-a" />
+<rect x="44.0" y="40.0" width="78.0" height="56.7" class="s-ink" />
+<rect x="44.0" y="96.7" width="78.0" height="56.7" class="s-ink" />
+<rect x="44.0" y="153.3" width="78.0" height="56.7" class="s-ink" />
+<rect x="122.0" y="40.0" width="78.0" height="56.7" class="s-ink" />
+<rect x="122.0" y="96.7" width="78.0" height="56.7" class="s-ink" />
+<rect x="122.0" y="153.3" width="78.0" height="56.7" class="s-ink" />
+<rect x="200.0" y="40.0" width="78.0" height="56.7" class="s-ink" />
+<rect x="200.0" y="96.7" width="78.0" height="56.7" class="s-ink" />
+<rect x="200.0" y="153.3" width="78.0" height="56.7" class="s-ink" />
+<rect x="278.0" y="40.0" width="78.0" height="56.7" class="s-ink" />
+<rect x="278.0" y="96.7" width="78.0" height="56.7" class="s-ink" />
+<rect x="278.0" y="153.3" width="78.0" height="56.7" class="s-ink" />
+<path d="M312 68 C290 46 262 46 246 60" class="s-b" /><path d="M252.0 56.0 L243.0 63.0 M245.8 56.6 L243.0 63.0 L249.9 61.9" class="s-b" /><circle cx="318.0" cy="69.0" r="6" class="f-b" />
+<path d="M312 125 C290 103 262 103 246 117" class="s-b" /><path d="M252.0 113.0 L243.0 120.0 M245.8 113.6 L243.0 120.0 L249.9 118.9" class="s-b" /><circle cx="318.0" cy="126.0" r="6" class="f-b" />
+</svg>

@@ -8,7 +8,7 @@ sections:
     id: projects
     content:
       title: Projects
-      text: Selected projects, grouped by theme. Each one links to its code and, when available, its report and slides.
+      text: Selected projects. Click on one to see the details, with its code and, when available, its report and slides.
       themes:
         - name: Generative Models
         - name: Adversarial Robustness

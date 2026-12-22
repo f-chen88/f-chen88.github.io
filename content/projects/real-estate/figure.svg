@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250" role="img" aria-label="Five houses of growing height under a rising price curve">
+<path d="M30 210 H370" class="s-ink" />
+<rect x="44.0" y="168.0" width="50.0" height="42.0" class="f-mute" />
+<path d="M38 168 L69 142 L100 168 Z" class="f-mute" />
+<rect x="53.0" y="177.0" width="11.0" height="12.0" class="f-bg" />
+<rect x="74.0" y="177.0" width="11.0" height="12.0" class="f-bg" />
+<rect x="106.0" y="148.0" width="50.0" height="62.0" class="f-a2" />
+<path d="M100 148 L131 122 L162 148 Z" class="f-a2" />
+<rect x="115.0" y="157.0" width="11.0" height="12.0" class="f-bg" />
+<rect x="136.0" y="157.0" width="11.0" height="12.0" class="f-bg" />
+<rect x="115.0" y="181.0" width="11.0" height="12.0" class="f-bg" />
+<rect x="136.0" y="181.0" width="11.0" height="12.0" class="f-bg" />
+<rect x="168.0" y="128.0" width="50.0" height="82.0" class="f-mute" />
+<path d="M162 128 L193 102 L224 128 Z" class="f-mute" />
+<rect x="177.0" y="137.0" width="11.0" height="12.0" class="f-bg" />
+<rect x="198.0" y="137.0" width="11.0" height="12.0" class="f-bg" />
+<rect x="177.0" y="161.0" width="11.0" height="12.0" class="f-bg" />
+<rect x="198.0" y="161.0" width="11.0" height="12.0" class="f-bg" />
+<rect x="177.0" y="185.0" width="11.0" height="12.0" class="f-bg" />
+<rect x="198.0" y="185.0" width="11.0" height="12.0" class="f-bg" />
+<rect x="230.0" y="104.0" width="50.0" height="106.0" class="f-a2" />
+<path d="M224 104 L255 78 L286 104 Z" class="f-a2" />
+<rect x="239.0" y="113.0" width="11.0" height="12.0" class="f-bg" />
+<rect x="260.0" y="113.0" width="11.0" height="12.0" class="f-bg" />
+<rect x="239.0" y="137.0" width="11.0" height="12.0" class="f-bg" />
+<rect x="260.0" y="137.0" width="11.0" height="12.0" class="f-bg" />
+<rect x="239.0" y="161.0" width="11.0" height="12.0" class="f-bg" />
+<rect x="260.0" y="161.0" width="11.0" height="12.0" class="f-bg" />
+<rect x="239.0" y="185.0" width="11.0" height="12.0" class="f-bg" />
+<rect x="260.0" y="185.0" width="11.0" height="12.0" class="f-bg" />
+<rect x="292.0" y="76.0" width="50.0" height="134.0" class="f-a" />
+<path d="M286 76 L317 50 L348 76 Z" class="f-a" />
+<rect x="301.0" y="85.0" width="11.0" height="12.0" class="f-bg" />
+<rect x="322.0" y="85.0" width="11.0" height="12.0" class="f-bg" />
+<rect x="301.0" y="109.0" width="11.0" height="12.0" class="f-bg" />
+<rect x="322.0" y="109.0" width="11.0" height="12.0" class="f-bg" />
+<rect x="301.0" y="133.0" width="11.0" height="12.0" class="f-bg" />
+<rect x="322.0" y="133.0" width="11.0" height="12.0" class="f-bg" />
+<rect x="301.0" y="157.0" width="11.0" height="12.0" class="f-bg" />
+<rect x="322.0" y="157.0" width="11.0" height="12.0" class="f-bg" />
+<rect x="301.0" y="181.0" width="11.0" height="12.0" class="f-bg" />
+<rect x="322.0" y="181.0" width="11.0" height="12.0" class="f-bg" />
+<path d="M40 122 C130 112 230 74 352 22" class="s-b" stroke-dasharray="6 5"/>
+</svg>
