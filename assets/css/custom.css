@@ -15,3 +15,54 @@ html { scroll-behavior: smooth; scroll-padding-top: 80px; }
 
 /* Inline code: hide the literal backticks that the typography plugin adds around it */
 .prose :where(code)::before, .prose :where(code)::after { content: none !important; }
+
+/* Projects: illustrated cards and detail pages.
+   The figures (content/projects/<name>/figure.svg) only use the classes below, so they follow the light/dark theme. */
+:root {
+  --pj-ink: #2b2b2b; --pj-a: #1565c0; --pj-a2: #8db8e6; --pj-b: #d9582b; --pj-y: #e9a820;
+  --pj-mute: #b3bac5; --pj-soft: #dfe5ed; --pj-bg: #f4f6f9; --pj-line: #e2e5ea; --pj-text: #5b6472;
+}
+.dark {
+  --pj-ink: #e5e5e5; --pj-a: #64a8f0; --pj-a2: #38618c; --pj-b: #f08a5d; --pj-y: #f0be4a;
+  --pj-mute: #6b7380; --pj-soft: #363c45; --pj-bg: #20242a; --pj-line: #343a42; --pj-text: #a9b1bd;
+}
+.pj-art { background: var(--pj-bg); }
+.pj-art svg { display: block; width: 100%; height: auto; }
+.pj-art .f-ink { fill: var(--pj-ink); } .pj-art .f-a { fill: var(--pj-a); } .pj-art .f-a2 { fill: var(--pj-a2); }
+.pj-art .f-b { fill: var(--pj-b); } .pj-art .f-y { fill: var(--pj-y); } .pj-art .f-mute { fill: var(--pj-mute); }
+.pj-art .f-soft { fill: var(--pj-soft); } .pj-art .f-bg { fill: var(--pj-bg); }
+.pj-art [class^="s-"] { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.pj-art .s-ink { stroke: var(--pj-ink); } .pj-art .s-a { stroke: var(--pj-a); } .pj-art .s-b { stroke: var(--pj-b); }
+.pj-art .s-mute { stroke: var(--pj-mute); } .pj-art .s-soft { stroke: var(--pj-soft); } .pj-art .s-bg { stroke: var(--pj-bg); }
+.pj-art text { font-size: 15px; font-weight: 600; } .pj-art .t-a { fill: var(--pj-a); } .pj-art .t-b { fill: var(--pj-b); }
+
+.pj-wrap { max-width: 72rem; margin: 0 auto; padding: 0 1rem; }
+.pj-filter { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2rem; }
+.pj-filter[hidden], .pj-card[hidden] { display: none; }
+.pj-filter button { padding: 0.3rem 0.8rem; border: 1px solid var(--pj-line); border-radius: 999px; font-size: 0.875rem; color: var(--pj-text); cursor: pointer; }
+.pj-filter button span { opacity: 0.65; }
+.pj-filter button:hover { border-color: var(--pj-a); }
+.pj-filter button[aria-pressed="true"] { border-color: var(--pj-a); color: var(--pj-a); }
+.pj-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr)); gap: 1.75rem; }
+.pj-card { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--pj-line); border-radius: 8px; transition: border-color 0.2s, transform 0.2s; }
+.pj-card:hover { border-color: var(--pj-a); transform: translateY(-3px); }
+.pj-card:focus-visible, .pj-filter button:focus-visible { outline: 2px solid var(--pj-a); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .pj-card { transition: none; } .pj-card:hover { transform: none; } }
+.pj-body { padding: 1rem 1.15rem 1.25rem; }
+.pj-body h2 { margin: 0.3rem 0 0.4rem; font-size: 1.05rem; font-weight: 600; line-height: 1.35; color: var(--pj-ink); }
+.pj-body p { font-size: 0.925rem; line-height: 1.5; color: var(--pj-text); }
+.pj-meta { font-size: 0.85rem; color: var(--pj-text); }
+
+.pj-page { max-width: 48rem; margin: 0 auto; padding: 2.5rem 1rem 4rem; }
+.pj-back { display: inline-block; margin-bottom: 1.5rem; font-size: 0.9rem; color: var(--pj-a); }
+.pj-back:hover, .pj-nav a:hover { text-decoration: underline; }
+.pj-links { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.25rem 0 2rem; }
+.pj-links a { padding: 0.25rem 0.8rem; border: 1px solid var(--pj-a); border-radius: 4px; font-size: 0.9rem; color: var(--pj-a); }
+.pj-links a:hover { background: var(--pj-a); color: var(--pj-bg); }
+.pj-page figure { margin: 0 0 2rem; }
+.pj-page figure .pj-art { overflow: hidden; border-radius: 8px; }
+.pj-page figcaption { margin-top: 0.6rem; font-size: 0.875rem; color: var(--pj-text); }
+.pj-tech { margin-top: 2rem; font-size: 0.9rem; color: var(--pj-text); }
+.pj-nav { display: flex; justify-content: space-between; gap: 2rem; margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--pj-line); font-size: 0.9rem; color: var(--pj-a); }
+.pj-nav a { max-width: 45%; }
+.pj-nav a:last-child { text-align: right; }

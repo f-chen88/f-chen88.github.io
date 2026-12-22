@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250" role="img" aria-label="An l-infinity square and an l2 circle around an image, with attack steps moving towards the decision boundary">
+<path d="M285 0 C262 60 312 120 282 175 C272 200 290 225 300 250 L400 250 L400 0 Z" class="f-soft" />
+<path d="M285 0 C262 60 312 120 282 175 C272 200 290 225 300 250" class="s-ink" stroke-dasharray="5 5"/>
+<rect x="110.0" y="55.0" width="140.0" height="140.0" class="s-a" />
+<circle cx="180.0" cy="125.0" r="92" class="s-b" />
+<circle cx="180.0" cy="125.0" r="5" class="f-ink" />
+<path d="M180.0 125.0 L207.0 98.0 M205.0 104.7 L207.0 98.0 L200.3 100.0" class="s-a" />
+<path d="M207.0 98.0 L224.0 112.0 M217.1 110.7 L224.0 112.0 L221.4 105.5" class="s-b" />
+<path d="M224.0 112.0 L243.0 84.0 M242.3 91.0 L243.0 84.0 L236.8 87.2" class="s-a" />
+<path d="M243.0 84.0 L262.0 86.0 M255.5 88.7 L262.0 86.0 L256.2 82.0" class="s-b" />
+<text x="116" y="72" class="t-a">ℓ∞</text>
+<text x="92" y="218" class="t-b">ℓ2</text>
+</svg>

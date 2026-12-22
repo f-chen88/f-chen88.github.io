@@ -1,0 +1,26 @@
+{{ define "main" }}
+{{/* Project detail page: illustration, links, then Problem / Method / Result */}}
+<article class="pj-page">
+  <a class="pj-back" href="{{ .Parent.RelPermalink }}">← All projects</a>
+  <h1 class="text-4xl font-light text-gray-900 dark:text-white mb-3">{{ .Title }}</h1>
+  <div class="pj-meta">{{ .Params.context }}{{ with .Params.team }} · {{ . }}{{ end }}</div>
+  <div class="pj-links">
+    {{ range .Params.links }}<a href="{{ .url }}" target="_blank" rel="noopener">{{ .name }}</a>{{ end }}
+  </div>
+  {{ with .Resources.Get "figure.svg" }}
+    <figure>
+      <div class="pj-art">{{ .Content | safeHTML }}</div>
+      {{ with $.Params.figure_caption }}<figcaption>{{ . }}</figcaption>{{ end }}
+    </figure>
+  {{ end }}
+  <div class="prose dark:prose-invert max-w-none">{{ .Content }}</div>
+  {{ with .Params.tech }}<p class="pj-tech">{{ delimit . " · " }}</p>{{ end }}
+
+  {{/* Same order as the grid: newest first */}}
+  {{ $all := .Parent.RegularPages.ByDate.Reverse }}
+  <nav class="pj-nav" aria-label="Other projects">
+    {{ with $all.Next . }}<a href="{{ .RelPermalink }}">← {{ .Title }}</a>{{ else }}<span></span>{{ end }}
+    {{ with $all.Prev . }}<a href="{{ .RelPermalink }}">{{ .Title }} →</a>{{ end }}
+  </nav>
+</article>
+{{ end }}
