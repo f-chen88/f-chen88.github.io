@@ -87,3 +87,8 @@ html { scroll-behavior: smooth; scroll-padding-top: 80px; }
 .mg.is-resting .mg-memory { opacity: 0; }
 @media (max-width: 40rem) { .mg text, .mg .mg-name { font-size: 19px; } .mg .mg-grad { transform: translateY(4px); } }
 @media (prefers-reduced-motion: reduce) { .mg-ink, .mg-dot, .mg-name, .mg-memory { transition: none; } }
+
+/* Code comments were almost invisible on the dark code background. */
+.dark .chroma :is(.c, .c1, .cm) {
+  color: #b6c2d4;
+}
