@@ -14,6 +14,8 @@ share: false
 
 Tout commence par ce fichier. Je veux une classe `Tensor` qui contient des nombres, qui retient les calculs qu'on fait avec, et qui sait ensuite calculer les gradients toute seule quand j'écris `L.backward()`.
 
+Le code complet est sur GitHub : [f-chen88/minigrad](https://github.com/f-chen88/minigrad/blob/main/minigrad/tensor.py).
+
 ## 1. Stocker les données et le gradient {#stockage}
 
 Je commence par le constructeur. Ma première question : qu'est-ce que je mets en paramètre ? `data`, `grad`, `backward` ? En fait, seulement `data`. C'est la seule chose que l'utilisateur donne. Le gradient, c'est l'objet qui le crée lui-même, avec des zéros de la même forme.
@@ -22,7 +24,7 @@ Je commence par le constructeur. Ma première question : qu'est-ce que je mets 
 class Tensor:
     def __init__(self, data):
         self.data = np.array(data, dtype=np.float64)
-        self.grad = np.zeros(self.data.shape)
+        self.grad = np.zeros_like(self.data)
 ```
 
 Au début, j'avais juste écrit `self.data = data`. Mais avec `Tensor(3)` ou `Tensor([1, 2])`, `data` est un entier ou une liste, donc `.shape` n'existe pas. Il faut convertir en tableau NumPy d'abord.
@@ -198,8 +200,6 @@ def __neg__(self):
     return res
 
 def __sub__(self, other):
-    if isinstance(other, Tensor)==False: 
-        other = Tensor(other, parents=None)
     res = self + (-other)
     return res
 
@@ -302,7 +302,7 @@ def sum(self, axis=None, keepdims=False):
     res = Tensor(np.sum(self.data, axis=axis, keepdims=keepdims), parents=(self,))
 
     def recette():
-        if axis == None : 
+        if axis is None : 
             self.grad += np.ones_like(self.data) * res.grad
         else : 
             base = list(self.data.shape)
@@ -354,8 +354,8 @@ def recette():
 
 # dans __add__
 def recette():
-    self.grad += reverse_broadcast(res.grad, self.grad)
-    other.grad += reverse_broadcast(res.grad, other.grad)
+    self.grad += reverse_broadcast(1 * res.grad, self.grad)
+    other.grad += reverse_broadcast(1 * res.grad, other.grad)
 ```
 
 Pour l'addition, c'est même le cas le plus courant. Dans `x @ W + b`, le biais `b` est ajouté à chaque ligne du batch. Son gradient est la somme de ce que chaque ligne lui renvoie.
@@ -379,7 +379,7 @@ Pour obtenir `(n, m)` à partir de `(n, p)` et de `(m, p)`, il faut un produit m
 
 ```python
 def __matmul__(self, other):
-    if isinstance(other, Tensor) == False : 
+    if not isinstance(other, Tensor) : 
         other = Tensor(other, parents=None)
     res = Tensor(self.data @ other.data, parents = (self, other))
 
