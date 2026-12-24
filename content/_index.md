@@ -11,6 +11,12 @@ sections:
       # Choose a user profile to display (a folder name within `content/authors/`)
       username: me
       text: ''
+      # School logos at the very top; height (rem) balances their visual weight
+      logos:
+        - {name: Université PSL, src: media/logos/header-psl.png, url: "https://psl.eu/", height: 4.25}
+        - {name: Université Paris Dauphine-PSL, src: media/logos/header-dauphine.png, url: "https://dauphine.psl.eu/", height: 2}
+        - {name: École normale supérieure - PSL, src: media/logos/header-ens.png, url: "https://www.ens.psl.eu/", height: 4.5}
+        - {name: Mines Paris - PSL, src: media/logos/header-mines.png, url: "https://www.minesparis.psl.eu/", height: 4}
       button:
         text: Download CV
         url: uploads/resume.pdf

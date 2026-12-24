@@ -92,3 +92,11 @@ html { scroll-behavior: smooth; scroll-padding-top: 80px; }
 .dark .highlight .chroma:is(.chroma) :is(.c, .c1, .cm) {
   color: #b6c2d4;
 }
+
+/* School logos across the top of the home page; white in dark mode. */
+.school-logos { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1.5rem 4rem; margin-top: -4rem; padding: 0 1rem; } /* the section above adds 6rem */
+.school-logos + .resume-biography { padding-top: 3.5rem; }
+.school-logos img { height: calc(var(--h) * 1rem); width: auto; transition: opacity 0.2s; }
+.school-logos a:hover img { opacity: 0.7; }
+.dark .school-logos img { filter: brightness(0) invert(1); }
+@media (max-width: 40rem) { .school-logos { gap: 1rem 1.25rem; } .school-logos img { height: calc(var(--h) * 0.6rem); } }
