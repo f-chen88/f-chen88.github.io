@@ -82,6 +82,17 @@
   {{ end }}
 {{ end }}
 
+{{/* School logos across the top of the page: content.logos = list of {src, name, url, height} (custom) */}}
+{{ with index $content "logos" }}
+<div class="school-logos">
+  {{ range . }}
+  <a href="{{ .url }}" target="_blank" rel="noopener" title="{{ .name }}">
+    <img src="{{ .src | relURL }}" alt="{{ .name }}" style="--h: {{ .height }}">
+  </a>
+  {{ end }}
+</div>
+{{ end }}
+
 <div class="resume-biography py-8 px-4 sm:py-12 md:py-16 lg:py-24 xl:py-32 relative overflow-hidden">
   {{/* Add subtle top gradient for navbar transition */}}
   <div class="max-w-7xl mx-auto">
